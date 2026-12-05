@@ -1,0 +1,61 @@
+import type { Severity } from "@/lib/types";
+
+type FixtureRow = {
+  id: string;
+  minutesAgo: number;
+  index: string;
+  sourcetype: string;
+  source: string;
+  host: string;
+  severity: Severity;
+  message: string;
+  fields: Record<string, string | number | boolean>;
+};
+
+const rows: FixtureRow[] = [
+  { id: "evt-001", minutesAgo: 3, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-01.prod", severity: "error", message: "Repeated failed sign-in for account svc-backup from 10.24.8.91", fields: { user: "svc-backup", src_ip: "10.24.8.91", action: "login_failed", attempts: 8, risk_score: 86 } },
+  { id: "evt-002", minutesAgo: 5, index: "web", sourcetype: "nginx:access", source: "/var/log/nginx/access.log", host: "edge-03.prod", severity: "warning", message: "Request rate threshold exceeded on /api/v2/session", fields: { src_ip: "198.51.100.42", request_path: "/api/v2/session", status_code: 429, requests_per_min: 184 } },
+  { id: "evt-003", minutesAgo: 8, index: "audit", sourcetype: "linux:audit", source: "/var/log/audit/audit.log", host: "worker-12.prod", severity: "info", message: "Privilege elevation granted to user deploy-bot", fields: { user: "deploy-bot", action: "sudo_granted", process: "ansible-playbook", status_code: 0 } },
+  { id: "evt-004", minutesAgo: 11, index: "network", sourcetype: "firewall:traffic", source: "syslog://fw-west-02", host: "fw-west-02", severity: "critical", message: "Outbound connection blocked to newly observed destination", fields: { src_ip: "10.24.8.91", dest_ip: "203.0.113.77", dest_port: 4444, action: "blocked", risk_score: 94 } },
+  { id: "evt-005", minutesAgo: 14, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-02.prod", severity: "error", message: "MFA challenge expired after 5 attempts for user j.santos", fields: { user: "j.santos", src_ip: "198.51.100.64", action: "mfa_expired", attempts: 5, risk_score: 67 } },
+  { id: "evt-006", minutesAgo: 17, index: "web", sourcetype: "nginx:error", source: "/var/log/nginx/error.log", host: "edge-01.prod", severity: "error", message: "Upstream timed out while reading response header from application", fields: { request_path: "/checkout", status_code: 504, duration_ms: 30001, action: "upstream_timeout" } },
+  { id: "evt-007", minutesAgo: 22, index: "infra", sourcetype: "kube:events", source: "kubernetes://cluster-prod", host: "payments-api-7c9f", severity: "warning", message: "Container restarted after memory limit reached", fields: { namespace: "payments", pod: "payments-api-7c9f", action: "container_restart", restarts: 3, memory_mb: 2048 } },
+  { id: "evt-008", minutesAgo: 26, index: "security", sourcetype: "edr:process", source: "agent://wkstn-044", host: "wkstn-044", severity: "warning", message: "Unusual PowerShell child process launched by office application", fields: { user: "m.chen", process: "powershell.exe", parent_process: "WINWORD.EXE", action: "process_alert", risk_score: 73 } },
+  { id: "evt-009", minutesAgo: 31, index: "audit", sourcetype: "cloud:audit", source: "cloudtrail://demo-account", host: "cloud-audit", severity: "info", message: "Role assumption recorded for release automation", fields: { user: "release-bot", action: "assume_role", role: "DeployReadOnly", region: "us-west-2", status_code: 200 } },
+  { id: "evt-010", minutesAgo: 38, index: "network", sourcetype: "dns:query", source: "dns://resolver-01", host: "resolver-01", severity: "warning", message: "Client queried a domain with a low reputation score", fields: { src_ip: "10.24.16.33", query: "updates-cdn.example.test", action: "dns_reputation", risk_score: 62 } },
+  { id: "evt-011", minutesAgo: 44, index: "web", sourcetype: "nginx:access", source: "/var/log/nginx/access.log", host: "edge-02.prod", severity: "info", message: "Successful request completed with status 200", fields: { src_ip: "10.24.4.28", request_path: "/api/v2/health", status_code: 200, duration_ms: 18 } },
+  { id: "evt-012", minutesAgo: 53, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-01.prod", severity: "warning", message: "Login from a new location for privileged user r.patel", fields: { user: "r.patel", src_ip: "203.0.113.19", action: "new_location", risk_score: 71 } },
+  { id: "evt-013", minutesAgo: 61, index: "infra", sourcetype: "system:metrics", source: "agent://db-03.prod", host: "db-03.prod", severity: "warning", message: "Disk utilization crossed the 80 percent warning threshold", fields: { mount: "/data", percent_used: 83, action: "disk_threshold", metric: "disk_used_pct" } },
+  { id: "evt-014", minutesAgo: 74, index: "audit", sourcetype: "cloud:audit", source: "cloudtrail://demo-account", host: "cloud-audit", severity: "error", message: "Policy change denied by organization guardrail", fields: { user: "analyst-demo", action: "policy_update_denied", resource: "security-baseline", status_code: 403 } },
+  { id: "evt-015", minutesAgo: 89, index: "security", sourcetype: "edr:process", source: "agent://wkstn-021", host: "wkstn-021", severity: "critical", message: "Known test signature detected in isolated demo artifact", fields: { user: "lab-user", process: "sample-eicar.txt", action: "signature_match", risk_score: 99 } },
+  { id: "evt-016", minutesAgo: 106, index: "network", sourcetype: "firewall:traffic", source: "syslog://fw-east-01", host: "fw-east-01", severity: "info", message: "Inbound connection allowed to public application gateway", fields: { src_ip: "198.51.100.12", dest_ip: "192.0.2.21", dest_port: 443, action: "allowed" } },
+  { id: "evt-017", minutesAgo: 128, index: "web", sourcetype: "nginx:access", source: "/var/log/nginx/access.log", host: "edge-03.prod", severity: "warning", message: "Client received repeated authorization failures on admin route", fields: { src_ip: "203.0.113.52", request_path: "/admin", status_code: 401, requests_per_min: 42, risk_score: 79 } },
+  { id: "evt-018", minutesAgo: 151, index: "infra", sourcetype: "kube:events", source: "kubernetes://cluster-prod", host: "worker-09.prod", severity: "info", message: "Scheduled maintenance rollout completed successfully", fields: { namespace: "platform", action: "rollout_complete", replicas: 6, status_code: 200 } },
+  { id: "evt-019", minutesAgo: 178, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-02.prod", severity: "error", message: "SSH authentication failed for unknown account from 192.0.2.88", fields: { user: "unknown", src_ip: "192.0.2.88", action: "ssh_failed", attempts: 12, risk_score: 82 } },
+  { id: "evt-020", minutesAgo: 206, index: "audit", sourcetype: "linux:audit", source: "/var/log/audit/audit.log", host: "app-06.prod", severity: "info", message: "Configuration file read by approved deployment process", fields: { user: "deploy-bot", process: "config-agent", action: "file_read", path: "/etc/app/config.yml" } },
+  { id: "evt-021", minutesAgo: 241, index: "network", sourcetype: "dns:query", source: "dns://resolver-02", host: "resolver-02", severity: "info", message: "Routine DNS lookup completed for internal service", fields: { src_ip: "10.24.9.14", query: "catalog.service.internal", action: "dns_resolved", status_code: 0 } },
+  { id: "evt-022", minutesAgo: 286, index: "web", sourcetype: "nginx:error", source: "/var/log/nginx/error.log", host: "edge-01.prod", severity: "error", message: "Application returned an unexpected response for payment request", fields: { request_path: "/api/v2/payment", status_code: 502, duration_ms: 1408, action: "bad_gateway" } },
+  { id: "evt-023", minutesAgo: 324, index: "infra", sourcetype: "system:metrics", source: "agent://api-04.prod", host: "api-04.prod", severity: "warning", message: "CPU utilization remained above threshold for five minutes", fields: { cpu_percent: 91, action: "cpu_threshold", metric: "cpu_pct" } },
+  { id: "evt-024", minutesAgo: 387, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-01.prod", severity: "info", message: "User login completed with hardware security key", fields: { user: "a.kim", src_ip: "10.24.6.10", action: "login_success", mfa: true } },
+  { id: "evt-025", minutesAgo: 452, index: "audit", sourcetype: "cloud:audit", source: "cloudtrail://demo-account", host: "cloud-audit", severity: "warning", message: "Access key age exceeded the recommended rotation window", fields: { user: "integration-demo", action: "key_age_warning", age_days: 102, risk_score: 58 } },
+  { id: "evt-026", minutesAgo: 536, index: "network", sourcetype: "firewall:traffic", source: "syslog://fw-west-02", host: "fw-west-02", severity: "error", message: "Repeated outbound connection attempts blocked by egress policy", fields: { src_ip: "10.24.12.51", dest_ip: "203.0.113.77", dest_port: 4444, action: "blocked", attempts: 27, risk_score: 88 } },
+  { id: "evt-027", minutesAgo: 648, index: "infra", sourcetype: "kube:events", source: "kubernetes://cluster-prod", host: "worker-12.prod", severity: "warning", message: "Pod scheduling delayed while waiting for available capacity", fields: { namespace: "analytics", action: "scheduling_delay", wait_seconds: 48 } },
+  { id: "evt-028", minutesAgo: 782, index: "web", sourcetype: "nginx:access", source: "/var/log/nginx/access.log", host: "edge-02.prod", severity: "info", message: "Static asset request served from cache", fields: { src_ip: "10.24.5.31", request_path: "/assets/app.css", status_code: 304, duration_ms: 4 } },
+  { id: "evt-029", minutesAgo: 911, index: "security", sourcetype: "edr:process", source: "agent://wkstn-037", host: "wkstn-037", severity: "low", message: "Software inventory scan completed on managed workstation", fields: { user: "it-ops", process: "inventory-agent", action: "inventory_complete", status_code: 0 } },
+  { id: "evt-030", minutesAgo: 1063, index: "audit", sourcetype: "linux:audit", source: "/var/log/audit/audit.log", host: "app-02.prod", severity: "info", message: "Scheduled log rotation completed without errors", fields: { user: "root", action: "logrotate", files_rotated: 14, status_code: 0 } },
+  { id: "evt-031", minutesAgo: 1320, index: "network", sourcetype: "dns:query", source: "dns://resolver-01", host: "resolver-01", severity: "warning", message: "Unusual volume of lookups observed from a single client", fields: { src_ip: "10.24.18.6", query: "assets.example.test", requests_per_min: 126, action: "dns_volume" } },
+  { id: "evt-032", minutesAgo: 1680, index: "web", sourcetype: "nginx:access", source: "/var/log/nginx/access.log", host: "edge-03.prod", severity: "info", message: "Health check endpoint returned an expected response", fields: { src_ip: "10.24.0.5", request_path: "/healthz", status_code: 200, duration_ms: 8 } },
+  { id: "evt-033", minutesAgo: 2120, index: "security", sourcetype: "auth.log", source: "/var/log/auth.log", host: "auth-02.prod", severity: "error", message: "Account temporarily locked after repeated invalid credentials", fields: { user: "t.nguyen", src_ip: "198.51.100.93", action: "account_locked", attempts: 10, risk_score: 76 } },
+  { id: "evt-034", minutesAgo: 2580, index: "infra", sourcetype: "system:metrics", source: "agent://db-01.prod", host: "db-01.prod", severity: "info", message: "Database replication lag returned to normal range", fields: { lag_seconds: 0.7, action: "replication_healthy", metric: "replication_lag_sec" } },
+  { id: "evt-035", minutesAgo: 3860, index: "audit", sourcetype: "cloud:audit", source: "cloudtrail://demo-account", host: "cloud-audit", severity: "info", message: "Approved read-only role used by scheduled inventory job", fields: { user: "inventory-bot", action: "describe_instances", region: "us-east-1", status_code: 200 } },
+  { id: "evt-036", minutesAgo: 5400, index: "network", sourcetype: "firewall:traffic", source: "syslog://fw-east-01", host: "fw-east-01", severity: "low", message: "Routine outbound connection allowed by baseline policy", fields: { src_ip: "10.24.3.22", dest_ip: "192.0.2.84", dest_port: 443, action: "allowed" } },
+];
+
+export const fixtureVersion = "splunk-demo-v1";
+
+export function getFixtureEvents(now = new Date()) {
+  return rows.map(({ minutesAgo, ...event }) => ({
+    ...event,
+    timestamp: new Date(now.getTime() - minutesAgo * 60_000),
+  }));
+}
